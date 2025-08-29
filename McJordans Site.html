@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modern Responsive Website with Dark Mode" />
+  <title>McJordans Rules and Payments.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* === Global Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* === Dark Mode === */
+    body.dark {
+  background-color: #0d0d0d; /* Dark background */
+  color: #f5f5f5;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+
+
+    body.dark header {
+      background-color: #111;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark nav ul {
+      background-color: #111;
+    }
+
+    body.dark .hero {
+      background: linear-gradient(135deg, #222, #000);
+      color: #f5f5f5;
+    }
+
+    body.dark .card {
+      background-color: #222;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+    }
+
+    body.dark footer {
+      background-color: #111;
+    }
+
+    /* === Navbar === */
+    header {
+      background-color: #01003d;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #d1e3ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #fff;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    /* === Dark Mode Toggle Button === */
+    #dark-mode-toggle {
+      background: #fff;
+      color: #01003d;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    #dark-mode-toggle:hover {
+      background-color: #d1e3ff;
+    }
+
+    body.dark #dark-mode-toggle {
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: #01003d;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* === Hero Section === */
+    .hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 125vh;
+  padding: 100px 20px 20px; /* ⬅ Added 100px top padding */
+  background: linear-gradient(135deg, #01003d, #01003d);
+  color: white;
+  text-align: center;
+  transition: background 0.4s ease;
+}
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      background-color: white;
+      color: #01003d;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .hero button:hover {
+      background-color: #d1e3ff;
+    }
+
+    /* === Cards Section === */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #01003d;
+    }
+
+    body.dark .card h3 {
+      color: #4da3ff;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    body.dark .card p {
+      color: #ccc;
+    }
+
+    /* === Footer === */
+    footer {
+      background-color: #01003d;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    /* === Scroll Animations === */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    [data-animate].show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- === Navbar === -->
+  <header>
+    <h1>McJordans Rules/Payments</h1>
+    <nav>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul id="nav-links">
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="dark-mode-toggle">🌙 Dark Mode</button>
+    </nav>
+  </header>
+
+  <!-- === Hero Section === -->
+  <section class="hero" id="home">
+    <h1>McJordans Rules!</h1>
+    <p>If you wish to join a table of McJordans, first read all of the rules below this message then, select the "Agree" button listed below.</p>
+    <p>
+        Rules: 
+     <p> 1: Call time after doubling up and wait 30 minutes to leave table</p>
+      <p>  2: Ledgers and VIP skip line. DM ME FOR LEDGER INFO!</p>
+       <p> 3: Table talk is permitted but do not try to enforce a call or fold from somebody. Could cause loss of up to 50% of stack!</p>
+        <p>4: Do not try to join others flips without notice (100% of offender's stack will go to the winner)</p>
+        <p>5: Speech is binding — e.g. “I’m going to call, what do you have” then doesn’t call (100% of stack goes to the affected)</p>
+        <p>6: Must send SS and payment must be from balance unless allowed otherwise. <B>NO EXCEPTIONS</B></p>
+        <p>7. Put your table name in payment details/description</p>
+        <p>        8. <B>Do NOT mention poker or gambling related terms in notes. I will take your whole buy-in (100%), Zero Excuses, it KILLS my methods and bans them</B></p>
+    </p>
+    <p>Upon clicking the button you acknowledge the table rules (McJordans Rules)</p>
+    <button onclick="scrollToCards()">Agree</button>
+  </section>
+
+
+
+  <!-- === Footer === -->
+<footer>
+    <p>Built and managed by Syns.</p>
+  </footer>
+
+  
+  <!-- === JavaScript === -->
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+   
+
+    // Scroll Animations
+    const animatedElements = document.querySelectorAll("[data-animate]");
+    function handleScroll() {
+      animatedElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+          el.classList.add("show");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("load", handleScroll);
+
+    // === Dark Mode Toggle ===
+    const darkModeToggle = document.getElementById("dark-mode-toggle");
+    const body = document.body;
+
+    // Load preference from localStorage
+    if (localStorage.getItem("darkMode") === "enabled") {
+      body.classList.add("dark");
+      darkModeToggle.textContent = "☀️ Light Mode";
+    }
+
+    darkModeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+
+      if (body.classList.contains("dark")) {
+        localStorage.setItem("darkMode", "enabled");
+        darkModeToggle.textContent = "☀️ Light Mode";
+      } else {
+        localStorage.setItem("darkMode", "disabled");
+        darkModeToggle.textContent = "🌙 Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>
